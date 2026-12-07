@@ -6,8 +6,7 @@
 [![Jellyfin 10.9+](https://img.shields.io/badge/Jellyfin-10.9+-aa5cc3)](https://jellyfin.org/)
 [![.NET 8.0](https://img.shields.io/badge/.NET-8.0-purple)](https://dotnet.microsoft.com/)
 
-A Jellyfin plugin that automatically updates your Sonarr and Radarr monitoring
-based on what you watch. Keep your media organised and automatic without manual intervention.
+A Jellyfin plugin that updates Sonarr and Radarr monitoring based on watch activity, with ntfy.sh notifications and custom script execution.
 
 ## Features
 
@@ -64,10 +63,10 @@ and user changes
 
 ### Via Jellyfin Plugin Repository (Recommended)
 
-1. Open Jellyfin Dashboard → Plugins → Repositories
+1. Open **Jellyfin Dashboard > Plugins > Repositories**
 2. Add repository: `https://raw.githubusercontent.com/caleb-venner/jellypy/main/manifest.json`
-3. Go to Catalog → Search "JellyPy"
-4. Click Install → Restart Jellyfin
+3. Go to **Catalog** and search for **JellyPy**
+4. Click **Install** and restart Jellyfin
 
 ### Manual Installation
 
@@ -124,30 +123,24 @@ docker run -d \
 
 **Configuration Options:**
 
-• **DOCKER_MODS**: Enables package installation support
+- **DOCKER_MODS**: Enables package installation support
+  - Use `linuxserver/mods:universal-package-install` for most systems
+  - For Intel hardware transcoding: `linuxserver/mods:jellyfin-opencl-intel|linuxserver/mods:universal-package-install`
+- **INSTALL_PIP_PACKAGES**: Comma-separated list of Python packages to install on container start (e.g. `requests,discord.py,pyyaml`)
 
-- Use `linuxserver/mods:universal-package-install` for most systems
-- For Intel hardware transcoding: `linuxserver/mods:jellyfin-opencl-intel|linuxserver/mods:universal-package-install`
+**Note**: The linuxserver.io image includes Python 3 by default. The `universal-package-install` mod enables pip package installation for custom scripts.
 
-• **INSTALL_PIP_PACKAGES**: Comma-separated list of Python packages to install
-
-- Example: `requests,discord.py,pyyaml`
-- Packages install automatically on container start
-
-**Note**: The linuxserver.io image includes Python 3 by default. The universal-package-install
-mod enables pip package installation for your custom scripts.
-
-## ⚙️ Configuration
+## Configuration
 
 ### Sonarr Setup
 
-1. Navigate to **Dashboard → Plugins → JellyPy → Settings → Native Integration**
+1. Navigate to **Dashboard > Plugins > JellyPy > Settings > Native Integration**
 2. Configure Sonarr:
 
    ```text
-   Enable Sonarr Integration: ✓
+   Enable Sonarr Integration: enabled
    Sonarr URL: http://localhost:8989
-   Sonarr API Key: [Your API Key from Sonarr → Settings → General → Security]
+   Sonarr API Key: [Your API Key from Sonarr > Settings > General > Security]
    ```
 
 3. Click **Test Sonarr Connection** to verify your settings
@@ -157,21 +150,21 @@ mod enables pip package installation for your custom scripts.
    | Setting | Default | Description |
    |---------|---------|-------------|
    | Episodes to Monitor | 6 | Number of upcoming episodes to keep monitored |
-   | Auto-Search Episodes | ✓ | Automatically trigger searches for monitored episodes |
-   | Monitor Future Episodes | ✓ | Auto-monitor episodes when they become available |
-   | Skip Episodes With Files | ✓ | Don't re-monitor episodes that already have files |
-   | **Unmonitor Watched Episodes** | ✓ | Unmonitor episodes after watching them |
-   | **Monitor Only Current Season** | ✗ | Only monitor episodes in the current season |
+   | Auto-Search Episodes | Enabled | Automatically trigger searches for monitored episodes |
+   | Monitor Future Episodes | Enabled | Auto-monitor episodes when they become available |
+   | Skip Episodes With Files | Enabled | Do not re-monitor episodes that already have files |
+   | Unmonitor Watched Episodes | Enabled | Unmonitor episodes after watching them |
+   | Monitor Only Current Season | Disabled | Only monitor episodes in the current season |
 
 ### Radarr Setup
 
-1. Navigate to **Dashboard → Plugins → JellyPy → Settings → Native Integration**
+1. Navigate to **Dashboard > Plugins > JellyPy > Settings > Native Integration**
 2. Configure Radarr:
 
    ```text
-   Enable Radarr Integration: ✓
+   Enable Radarr Integration: enabled
    Radarr URL: http://localhost:7878
-   Radarr API Key: [Your API Key from Radarr → Settings → General → Security]
+   Radarr API Key: [Your API Key from Radarr > Settings > General > Security]
    ```
 
 3. Click **Test Radarr Connection** to verify your settings
@@ -180,18 +173,18 @@ mod enables pip package installation for your custom scripts.
 
    | Setting | Default | Description |
    |---------|---------|-------------|
-   | Unmonitor Watched Movies | ✓ | Set movies to unmonitored after watching |
-   | **Unmonitor Only If Watched** | ✗ | Only unmonitor if watch percentage exceeds threshold |
-   | **Minimum Watch Percentage** | 90% | Percentage required to consider movie "watched" |
-   | **Unmonitor After Quality Cutoff** | ✗ | Only unmonitor movies at their quality target |
+   | Unmonitor Watched Movies | Enabled | Set movies to unmonitored after watching |
+   | Unmonitor Only If Watched | Disabled | Only unmonitor if watch percentage exceeds threshold |
+   | Minimum Watch Percentage | 90% | Percentage required to consider a movie watched |
+   | Unmonitor After Quality Cutoff | Disabled | Only unmonitor movies at their quality target |
 
 ### ntfy.sh Setup
 
-1. Navigate to **Dashboard → Plugins → JellyPy → Settings → Notifications**
+1. Navigate to **Dashboard > Plugins > JellyPy > Settings > Notifications**
 2. Configure ntfy:
 
    ```text
-   Enable ntfy Notifications: ✓
+   Enable ntfy Notifications: enabled
    ntfy Server URL: https://ntfy.sh
    Topic: [Your Unique Topic]
    ```
@@ -253,50 +246,29 @@ Result: Movie stays monitored (below 90% threshold)
 You watch: The Matrix (1999) - 95% complete
 Result:
    - Check quality: 1080p Bluray vs cutoff (1080p)
-   - Quality met → Movie unmonitored
+   - Quality met: movie unmonitored
    - Prevents unnecessary upgrade searches
 ```
 
-## Use Case Examples
-
-### Scenario 1: Binge Watching
-
-- Watch S01E01 of a new show
-- Plugin automatically queues next 5 episodes
-- Continue watching seamlessly
-
-### Scenario 2: Quality Upgrades
-
-- Disable "Skip Episodes With Files"
-- Re-monitor episodes for quality upgrades
-- Sonarr automatically upgrades to better quality
-
-### Scenario 3: Movie Collection
-
-- Watch movies from your library
-- Movies automatically unmonitor after watching
-- Only keep unwatched movies monitored
-- Reduce unnecessary Radarr activity
-
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 ### Plugin Not Working
 
 1. **Check Jellyfin Logs**:
 
    ```text
-   Dashboard → Logs → Filter: "JellyPy"
+   Dashboard > Logs > Filter: "JellyPy"
    ```
 
-   Look for configuration errors or API connection issues
+   Look for configuration errors or API connection issues.
 
 2. **Verify API Keys**:
    - Test in Sonarr/Radarr directly
-   - Check network connectivity from Jellyfin server
+   - Check network connectivity from the Jellyfin server
 
 3. **Confirm Integration Enabled**:
-   - Native Integration tab → Checkboxes enabled
-   - URLs correctly formatted (include http://)
+   - Native Integration tab > checkboxes enabled
+   - URLs formatted with `http://` or `https://`
 
 ### Episodes Not Monitoring
 
@@ -317,26 +289,10 @@ Result:
 Enable verbose logging:
 
 ```text
-Dashboard → Plugins → JellyPy → Global Settings
-Enable Verbose Logging: ✓
+Dashboard > Plugins > JellyPy > Global Settings
+Enable Verbose Logging: enabled
 ```
 
-## Contributing
+## Licence
 
-Contributions welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes with tests
-4. Submit a pull request
-
-## License
-
-This project is licensed under the GNU General Public
-License v3.0 - see [LICENSE](LICENSE) file for details.
-
-**Why GPLv3?** Jellyfin is licensed under GPLv3, and to
-ensure compatibility and maintain the free and open-source
-nature of the ecosystem, this plugin uses the same license.
-
----
+Licensed under the GNU General Public License v3.0 (matching Jellyfin) - see [LICENSE](LICENSE) for details.

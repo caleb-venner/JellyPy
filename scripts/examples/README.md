@@ -9,14 +9,15 @@ This directory contains test scripts and utilities for developing and testing Je
 Test your script with all three execution modes:
 
 ```bash
-cd examples
+cd scripts/examples
 python3 standalone_test.py --script test_execution_mode.py
 ```
 
-This will simulate how JellyPy executes your script using:
-• Environment Variables (traditional mode)
-• Command Arguments
-• JSON Payload (new ExecutionMode feature)
+This simulates how JellyPy executes your script using:
+
+- Environment Variables (traditional mode)
+- Command Arguments
+- JSON Payload (ExecutionMode)
 
 ### Test Scripts
 
@@ -49,7 +50,7 @@ tail -f /tmp/jellypy_test.log  # watch in real-time
 
 #### `test_script_execution.py`
 
-Comprehensive test script with detailed logging and validation.
+Test script with detailed logging and validation.
 
 #### `test_script_execution.sh`
 
@@ -69,25 +70,26 @@ item_name = os.getenv('ITEM_NAME')
 ```
 
 **Available variables:**
-• `EVENT_TYPE` - Type of event (PlaybackStart, ItemAdded, etc.)
-• `TIMESTAMP` - ISO 8601 timestamp
-• `USER_NAME` - Jellyfin username
-• `USER_ID` - User GUID
-• `ITEM_NAME` - Media item name
-• `ITEM_ID` - Media item GUID
-• `ITEM_TYPE` - Type (Movie, Episode, etc.)
-• `ITEM_PATH` - File path
-• `CLIENT_NAME` - Client application
-• `DEVICE_NAME` - Device name
-• `SERIES_NAME` - TV series name (for episodes)
-• `SEASON_NUMBER` - Season number (for episodes)
-• `EPISODE_NUMBER` - Episode number (for episodes)
-• `YEAR` - Release year
-• `GENRES` - Comma-separated genres
-• `RUNTIME_TICKS` - Duration in ticks
-• `POSITION_TICKS` - Playback position in ticks
-• `RATING` - Content rating
-• `PLOT` - Description/plot summary
+
+- `EVENT_TYPE` - Type of event (PlaybackStart, ItemAdded, etc.)
+- `TIMESTAMP` - ISO 8601 timestamp
+- `USER_NAME` - Jellyfin username
+- `USER_ID` - User GUID
+- `ITEM_NAME` - Media item name
+- `ITEM_ID` - Media item GUID
+- `ITEM_TYPE` - Type (Movie, Episode, etc.)
+- `ITEM_PATH` - File path
+- `CLIENT_NAME` - Client application
+- `DEVICE_NAME` - Device name
+- `SERIES_NAME` - TV series name (for episodes)
+- `SEASON_NUMBER` - Season number (for episodes)
+- `EPISODE_NUMBER` - Episode number (for episodes)
+- `YEAR` - Release year
+- `GENRES` - Comma-separated genres
+- `RUNTIME_TICKS` - Duration in ticks
+- `POSITION_TICKS` - Playback position in ticks
+- `RATING` - Content rating
+- `PLOT` - Description/plot summary
 
 ### 2. Command Arguments
 
@@ -102,7 +104,7 @@ item_name = sys.argv[3]
 
 Arguments are configured in the Script Settings UI using DataAttribute format settings.
 
-### 3. JSON Payload (New - ExecutionMode)
+### 3. JSON Payload (ExecutionMode)
 
 Complete event data is passed as a single JSON argument:
 
@@ -117,10 +119,11 @@ item_name = event_data['ItemName']
 ```
 
 **Benefits:**
-• Access to all event fields without configuration
-• Structured data format
-• Easy to parse and validate
-• No need to configure DataAttributes individually
+
+- Access to all event fields without extra configuration
+- Structured data format
+- Easy to parse and validate
+- No need to configure DataAttributes individually
 
 ## Example Scripts
 
@@ -172,24 +175,24 @@ See `notifiarr_notification.py` for integration with Notifiarr notification serv
 
 ### Script not receiving data
 
-• Verify script has execute permissions: `chmod +x your_script.py`
-• Check Python shebang line: `#!/usr/bin/env python3`
-• Test with `standalone_test.py` first before deploying
+- Verify script has execute permissions: `chmod +x your_script.py`
+- Check Python shebang line: `#!/usr/bin/env python3`
+- Test with `standalone_test.py` first before deploying
 
 ### JSON parsing errors
 
-• Ensure you're checking `sys.argv[1]` (not `sys.argv[2]`)
-• Add error handling for JSON decode exceptions
-• Use `test_execution_mode.py` as a reference
+- Ensure you are checking `sys.argv[1]` (not `sys.argv[2]`)
+- Add error handling for JSON decode exceptions
+- Use `test_execution_mode.py` as a reference
 
 ### Environment variables missing
 
-• Environment mode requires DataAttributes to be configured
-• JSON Payload mode provides all fields automatically
-• Check variable names match expected format (UPPERCASE with underscores)
+- Environment mode requires DataAttributes to be configured
+- JSON Payload mode provides all fields automatically
+- Check variable names match expected format (UPPERCASE with underscores)
 
 ## Additional Resources
 
-• Script execution documentation: `../SCRIPT_EXECUTION.md`
-• Plugin configuration guide: `../README.md`
-• Example integration scripts in this directory
+- Script execution documentation: `../../SCRIPT_EXECUTION.md`
+- Plugin configuration guide: `../../README.md`
+- Example integration scripts in this directory

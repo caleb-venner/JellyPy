@@ -11,19 +11,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ### Fixed
 - Strictly limited release zip contents to only include the plugin DLL and meta.json, preventing Jellyfin server crashes on startup due to duplicated core assemblies.
 
-
-### Added
-
-### Changed
-
-### Deprecated
-
-### Removed
-
-### Fixed
-
-### Security
-
 ## [2.1.1.0] - 2026-08-27
 
 ### Added
@@ -176,5 +163,9 @@ ID + Static Salt
   - Flexible conditional execution based on media properties
   - Custom environment variables and data attributes
 
-[Unreleased]: https://github.com/caleb-venner/jellypy/compare/v1.1.2.0...HEAD
+[Unreleased]: https://github.com/caleb-venner/jellypy/compare/v2.1.1.1...HEAD
+[2.1.1.1]: https://github.com/caleb-venner/jellypy/compare/v2.1.1.0...v2.1.1.1
+[2.1.1.0]: https://github.com/caleb-venner/jellypy/compare/v2.1.0.0...v2.1.1.0
+[2.1.0.0]: https://github.com/caleb-venner/jellypy/compare/v2.0.0.0...v2.1.0.0
+[2.0.0.0]: https://github.com/caleb-venner/jellypy/compare/v1.1.2.0...v2.0.0.0
 [1.1.2.0]: https://github.com/caleb-venner/jellypy/compare/v1.1.0...v1.1.2.0

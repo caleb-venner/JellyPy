@@ -1,36 +1,31 @@
 # Script Execution Usage Guide
 
-This guide provides comprehensive instructions on how to use the script execution feature
-of the JellyPy plugin to automate tasks and integrate with external services.
+How to configure and use custom script execution in JellyPy.
 
 ## Overview
 
-The JellyPy plugin allows you to execute custom scripts in response to Jellyfin events.
-Scripts can be triggered by playback events, library changes, user actions, and server
-lifecycle events. This enables advanced automation, notifications, and integration with
-other services beyond the built-in Sonarr and Radarr support.
+JellyPy can run custom scripts in response to Jellyfin events (playback, library changes, user actions, and server lifecycle events) for notifications or integrations beyond the built-in Sonarr, Radarr, and ntfy.sh support.
 
 ### Supported Script Types
 
-• **Python**: Python 3 scripts (.py)
-• **Bash/Shell**: Shell scripts (.sh)
-• **Binary**: Direct executable binaries
+- **Python**: Python 3 scripts (`.py`)
+- **Bash/Shell**: Shell scripts (`.sh`)
+- **Binary**: Direct executable binaries
 
 ## Getting Started
 
 ### Accessing Script Settings
 
-1. Navigate to **Jellyfin Dashboard**
-2. Go to **Plugins** and select **JellyPy**
-3. Click the **Script Settings** tab
+1. Open **Jellyfin Dashboard > Plugins > JellyPy**
+2. Select the **Script Settings** tab
 
-### Creating Your First Script Setting
+### Creating a Script Setting
 
-1. Click **Add Script Setting** button
-2. Configure the basic information:
-   • **Name**: Descriptive name for this script configuration
-   • **Description**: Optional notes about what the script does
-   • **Enabled**: Toggle to enable/disable this script setting
+1. Click **Add Script Setting**
+2. Fill in the basic fields:
+   - **Name**: Descriptive name for this script configuration
+   - **Description**: Optional notes about what the script does
+   - **Enabled**: Toggle to enable or disable this script
 3. Save your configuration
 
 ## Event Triggers
@@ -68,41 +63,31 @@ Scripts can be triggered by the following Jellyfin events:
 
 Configure how your script is executed:
 
-**Executor Type**: Select the script type (Python, Bash, Binary)
-
-**Executable Path**: Path to the interpreter or executable
-• Python: `/usr/bin/python3` or `C:\Python39\python.exe`
-• Bash: `/bin/bash`
-• Binary: Leave empty or specify full path to executable
-
-**Script Path**: Absolute path to your script file
-• Linux: `/opt/scripts/jellypy_notification.py`
-• Windows: `C:\Scripts\jellypy_notification.py`
-
-**Working Directory**: Optional directory where script runs (defaults to script location)
-
-**Additional Arguments**: Extra command line arguments to pass to your script
-
-**Timeout (seconds)**: Maximum execution time (default: 300 seconds)
+- **Executor Type**: Select the script type (`Python` or `Bash`; interpreter paths are configured once in **Global Settings**)
+- **Script Path**: Absolute path to your script file
+  - Linux: `/opt/scripts/jellypy_notification.py`
+  - Windows: `C:\Scripts\jellypy_notification.py`
+- **Working Directory**: Optional directory where the script runs (defaults to the script location)
+- **Additional Arguments**: Extra command-line arguments passed to the script
+- **Timeout (seconds)**: Maximum execution time (default: 300 seconds)
 
 ### Execution Conditions
 
-Add conditions to control when scripts execute. Conditions are evaluated against event data
-and all conditions must be met for the script to run.
+Add conditions to control when scripts execute. Conditions are evaluated against event data and all conditions must match for the script to run.
 
-**Available Operators**:
+**Available Operators:**
 
-• **Equals**: Exact match (field = value)
-• **NotEquals**: Not equal (field != value)
-• **Contains**: Field contains substring
-• **NotContains**: Field does not contain substring
-• **StartsWith**: Field starts with value
-• **EndsWith**: Field ends with value
-• **Regex**: Regular expression match
-• **GreaterThan**: Numeric comparison (field > value)
-• **LessThan**: Numeric comparison (field < value)
-• **In**: Value exists in comma-separated list
-• **NotIn**: Value does not exist in list
+- **Equals**: Exact match (`field = value`)
+- **NotEquals**: Not equal (`field != value`)
+- **Contains**: Field contains substring
+- **NotContains**: Field does not contain substring
+- **StartsWith**: Field starts with value
+- **EndsWith**: Field ends with value
+- **Regex**: Regular expression match
+- **GreaterThan**: Numeric comparison (`field > value`)
+- **LessThan**: Numeric comparison (`field < value`)
+- **In**: Value exists in comma-separated list
+- **NotIn**: Value does not exist in list
 
 **Common Condition Examples**:
 
@@ -130,15 +115,14 @@ Run for long videos only:
 
 ### Data Attributes
 
-Configure how event data is passed to your script. Data can be passed in multiple formats
-to suit different scripting needs.
+Configure how event data is passed to your script.
 
-**Available Formats**:
+**Available Formats:**
 
-• **Environment**: Pass as environment variable (e.g., `EVENT_TYPE=PlaybackStart`)
-• **Argument**: Pass as command line argument (e.g., `--event-type PlaybackStart`)
-• **Json**: Pass as JSON object
-• **String**: Pass as plain string value
+- **Environment**: Pass as environment variable (e.g., `EVENT_TYPE=PlaybackStart`)
+- **Argument**: Pass as command-line argument (e.g., `--event-type PlaybackStart`)
+- **Json**: Pass as JSON object
+- **String**: Pass as plain string value
 
 **Common Data Attributes**:
 
@@ -179,14 +163,14 @@ Client/Device:
   Format: Environment
 ```
 
-**Required vs Optional Attributes**:
+**Required vs Optional Attributes:**
 
-• **Required**: Script execution fails if the field is missing
-• **Optional**: Uses default value if field is missing
+- **Required**: Script execution fails if the field is missing
+- **Optional**: Uses default value if the field is missing
 
 ## Global Settings
 
-Configure global script execution behavior in the **Global Settings** tab.
+Configure global script execution behaviour and interpreter paths (Python / Bash) in the **Global Settings** tab.
 
 ### Item Grouping
 
@@ -278,8 +262,7 @@ print(f"Processing {args.event_type} for item {args.item_id}")
 
 ### Best Practices
 
-**Error Handling**: Implement robust error handling to prevent script failures from
-affecting Jellyfin.
+**Error Handling**: Catch exceptions and exit non-zero on failure so errors show up cleanly in Jellyfin logs.
 
 ```python
 try:
@@ -325,8 +308,7 @@ python3 script.py --event-type PlaybackStart --item-id 12345
 
 ### Example: Grouped Discord Notifications for New Media
 
-This example uses the `examples/discord_notification.py` script to send rich, grouped notifications to Discord when new movies or TV show episodes are added.
-It avoids notification spam by grouping episodes added in the same batch.
+This example uses `scripts/examples/discord_notification.py` to send grouped notifications to Discord when new movies or TV episodes are added, avoiding notification spam when adding a full season.
 
 **Prerequisites**:
 
@@ -361,42 +343,42 @@ It avoids notification spam by grouping episodes added in the same batch.
 
 ### Send Discord Notification on Playback
 
-**Triggers**: PlaybackStart
+**Triggers**: `PlaybackStart`
 
 **Conditions**:
-• Field: `ItemType`, Operator: `In`, Value: `Movie,Episode`
+- Field: `ItemType`, Operator: `In`, Value: `Movie,Episode`
 
 **Data Attributes**:
-• `EVENT_TYPE` from `EventType` as Environment
-• `USER_NAME` from `UserName` as Environment
-• `ITEM_NAME` from `ItemName` as Environment
-• `ITEM_TYPE` from `ItemType` as Environment
+- `EVENT_TYPE` from `EventType` as Environment
+- `USER_NAME` from `UserName` as Environment
+- `ITEM_NAME` from `ItemName` as Environment
+- `ITEM_TYPE` from `ItemType` as Environment
 
-**Script**: See `examples/basic_notification.py` for implementation
+**Script**: See `scripts/examples/basic_notification.py`
 
 ### Log Library Changes
 
-**Triggers**: ItemAdded, ItemUpdated, ItemRemoved
+**Triggers**: `ItemAdded`, `ItemUpdated`, `ItemRemoved`
 
 **Conditions**: None (run for all library events)
 
 **Data Attributes**:
-• `EVENT_TYPE` from `EventType` as Environment
-• `ITEM_NAME` from `ItemName` as Environment
-• `ITEM_ID` from `ItemId` as Argument
-• `TIMESTAMP` from `Timestamp` as Environment
+- `EVENT_TYPE` from `EventType` as Environment
+- `ITEM_NAME` from `ItemName` as Environment
+- `ITEM_ID` from `ItemId` as Argument
+- `TIMESTAMP` from `Timestamp` as Environment
 
 ### Monitor Specific User Activity
 
-**Triggers**: PlaybackStart, PlaybackStop
+**Triggers**: `PlaybackStart`, `PlaybackStop`
 
 **Conditions**:
-• Field: `UserName`, Operator: `Equals`, Value: `AdminUser`
+- Field: `UserName`, Operator: `Equals`, Value: `AdminUser`
 
 **Data Attributes**:
-• `EVENT_TYPE` from `EventType` as Environment
-• `ITEM_NAME` from `ItemName` as Environment
-• `POSITION_TICKS` from `PositionTicks` as Environment
+- `EVENT_TYPE` from `EventType` as Environment
+- `ITEM_NAME` from `ItemName` as Environment
+- `POSITION_TICKS` from `PositionTicks` as Environment
 
 ## Troubleshooting
 
@@ -426,7 +408,7 @@ sudo -u jellyfin python3 /path/to/script.py
 Enable verbose logging in Global Settings and check Jellyfin logs:
 
 ```text
-Dashboard → Logs → Filter: "JellyPy"
+Dashboard > Logs > Filter: "JellyPy"
 ```
 
 Look for messages about script execution, conditions evaluation, and any errors.
@@ -445,18 +427,16 @@ If your script fails:
 
 **Environment variables not available**: Ensure data attributes are set to Environment format
 
-**Script timeout**: Increase timeout value or optimize script performance
+**Script timeout**: Increase timeout value or optimise script performance
 
 **Path issues on Windows**: Use double backslashes in paths: `C:\\Scripts\\script.py`
 
-**Permission denied**: Grant execute permissions and verify Jellyfin user can access script
+**Permission denied**: Grant execute permissions and verify the Jellyfin user can access the script
 
 ## Example Scripts
 
-Complete example scripts are available in the `examples/` directory:
+Example scripts are available in `scripts/examples/`:
 
-• `basic_notification.py`: Demonstrates event handling and notifications
-• `legacy_download.py`: Shows integration with download managers
-
-These examples demonstrate best practices for receiving event data, error handling,
-logging, and integration patterns.
+- `basic_notification.py`: Basic event handling and notifications
+- `discord_notification.py`: Grouped Discord webhook notifications
+- `legacy_download.py`: Integration with download managers
